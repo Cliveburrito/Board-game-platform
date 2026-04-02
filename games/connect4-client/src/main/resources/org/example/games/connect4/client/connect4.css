@@ -1,0 +1,100 @@
+.connect4-root {
+    -fx-background-color: transparent;
+}
+
+.connect4-shell {
+    -fx-background-color:
+            radial-gradient(center 20% 15%, radius 90%, rgba(255,255,255,0.14), transparent 55%),
+            linear-gradient(to bottom right, #0b1220, #0f1a31 50%, #13213e 100%);
+    -fx-background-radius: 28;
+    -fx-border-color: rgba(255,255,255,0.08);
+    -fx-border-radius: 28;
+    -fx-effect: dropshadow(gaussian, rgba(2, 6, 23, 0.45), 36, 0.2, 0, 14);
+}
+
+.connect4-header {
+    -fx-padding: 0 0 14 0;
+}
+
+.connect4-status {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 30px;
+    -fx-font-weight: 800;
+}
+
+.connect4-detail {
+    -fx-text-fill: rgba(226, 232, 240, 0.82);
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+
+.connect4-controls {
+    -fx-alignment: center;
+}
+
+.connect4-drop-button {
+    -fx-background-color:
+            linear-gradient(to bottom, rgba(255,255,255,0.24), rgba(255,255,255,0.05)),
+            linear-gradient(to bottom, #2c6cf0, #1c4ec8);
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: 900;
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(255,255,255,0.14);
+    -fx-border-radius: 18;
+    -fx-padding: 8 0 8 0;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(2, 6, 23, 0.22), 8, 0.12, 0, 2);
+}
+
+.connect4-drop-button:hover {
+    -fx-background-color:
+            linear-gradient(to bottom, rgba(255,255,255,0.30), rgba(255,255,255,0.08)),
+            linear-gradient(to bottom, #3b82f6, #2563eb);
+}
+
+.connect4-drop-button:pressed {
+    -fx-background-color:
+            linear-gradient(to bottom, rgba(255,255,255,0.16), rgba(255,255,255,0.03)),
+            linear-gradient(to bottom, #1d4ed8, #1e40af);
+    -fx-translate-y: 1px;
+}
+
+.connect4-drop-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.connect4-board {
+    -fx-background-color:
+            linear-gradient(to bottom, rgba(255,255,255,0.16), rgba(255,255,255,0.02)),
+            linear-gradient(to bottom right, #1c5fe0, #1849bb 55%, #143a97 100%);
+    -fx-background-radius: 24;
+    -fx-padding: 18;
+    -fx-border-color: rgba(255,255,255,0.10);
+    -fx-border-radius: 24;
+    -fx-effect: dropshadow(gaussian, rgba(2, 6, 23, 0.22), 18, 0.12, 0, 4);
+}
+
+.connect4-slot {
+    -fx-background-color:
+            linear-gradient(to bottom, rgba(255,255,255,0.10), rgba(255,255,255,0.01)),
+            linear-gradient(to bottom, #163f9f, #12357f);
+    -fx-background-radius: 20;
+    -fx-effect: innershadow(gaussian, rgba(2, 6, 23, 0.42), 14, 0.2, 0, 4);
+}
+
+.connect4-disc {
+    -fx-stroke: rgba(255,255,255,0.26);
+    -fx-stroke-width: 2;
+}
+
+.connect4-error {
+    -fx-text-fill: #ffe4e6;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 10 12 10 12;
+    -fx-background-color: rgba(127, 29, 29, 0.28);
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(254, 202, 202, 0.20);
+    -fx-border-radius: 14;
+}
