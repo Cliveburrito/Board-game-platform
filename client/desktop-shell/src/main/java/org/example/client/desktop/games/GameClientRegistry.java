@@ -8,6 +8,9 @@ import javafx.scene.control.Label;
 import org.example.client.desktop.transport.websocket.GameUpdatesClient;
 import org.example.games.connect4.client.facade.Connect4ClientLauncher;
 import org.example.games.catan.client.facade.CatanClientLauncher;
+import org.example.games.catan.client.transport.CatanRemoteClient;
+import org.example.games.catan.core.commands.GameCommand;
+import org.example.games.catan.core.protocol.HostedCatanSnapshot;
 import org.example.platform.protocol.game.GameType;
 
 public final class GameClientRegistry {
@@ -48,12 +51,12 @@ public final class GameClientRegistry {
 
         @Override
         public String launchMessage(GameLaunchContext context) {
-            return launcher.launchLocalGame();
+            return "Launching Catan from hosted room #" + context.roomId();
         }
 
         @Override
         public Node createGameView(GameLaunchContext context) {
-            return new Label("Catan client area will be mounted here once the real Catan client is migrated.");
+            return launcher.createRemoteGameView(new ShellCatanRemoteClient(context));
         }
     }
 
@@ -134,6 +137,47 @@ public final class GameClientRegistry {
         @Override
         public void close() {
             gameUpdatesClient.close();
+        }
+    }
+
+    private static final class ShellCatanRemoteClient implements CatanRemoteClient {
+
+        private final GameLaunchContext context;
+        private final GameUpdatesClient gameUpdatesClient = new GameUpdatesClient();
+
+        private ShellCatanRemoteClient(GameLaunchContext context) {
+            this.context = context;
+        }
+
+        @Override
+        public HostedCatanSnapshot fetchSnapshot() {
+            return context.platformClient().getCatanSnapshot(context.roomId(), context.userId());
+        }
+
+        @Override
+        public HostedCatanSnapshot send(GameCommand command) {
+            return context.platformClient().sendCatanCommand(context.roomId(), context.userId(), command);
+        }
+
+        @Override
+        public void connect(java.util.function.Consumer<HostedCatanSnapshot> onSnapshot,
+                            java.util.function.Consumer<String> onError) {
+            gameUpdatesClient.connect(context.platformClient().baseUrl(), context.roomId(), context.userId(), response -> {
+                if (response.gameType() != GameType.CATAN) {
+                    return;
+                }
+                onSnapshot.accept(context.platformClient().deserializePayload(response.payload(), HostedCatanSnapshot.class));
+            }, onError);
+        }
+
+        @Override
+        public void close() {
+            gameUpdatesClient.close();
+        }
+
+        @Override
+        public int localPlayerId() {
+            return Math.toIntExact(context.userId());
         }
     }
 }

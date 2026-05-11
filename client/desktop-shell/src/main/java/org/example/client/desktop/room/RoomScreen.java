@@ -42,6 +42,9 @@ public final class RoomScreen implements ScreenView {
     private final Button refreshButton;
     private final VBox gameArea;
     private final RoomUpdatesClient roomUpdatesClient;
+    private HBox content;
+    private VBox leftColumn;
+    private boolean gameMounted;
 
     public RoomScreen(RestPlatformClient platformClient, ClientSessionStore sessionStore, AppNavigator navigator,
                       GameClientRegistry gameClientRegistry, long roomId) {
@@ -101,7 +104,7 @@ public final class RoomScreen implements ScreenView {
         Label membersTitle = new Label("Members");
         membersTitle.getStyleClass().add("shell-muted");
 
-        VBox leftColumn = new VBox(12, roomTitleLabel, roomMetaLabel, actions, membersTitle, memberList, statusLabel);
+        leftColumn = new VBox(12, roomTitleLabel, roomMetaLabel, actions, membersTitle, memberList, statusLabel);
         leftColumn.setPadding(new Insets(24));
         leftColumn.setPrefWidth(320);
         leftColumn.getStyleClass().add("room-layout-left");
@@ -111,11 +114,12 @@ public final class RoomScreen implements ScreenView {
         Label gameTitle = new Label("Game Area");
         gameTitle.getStyleClass().add("shell-muted");
         gameArea.setPadding(new Insets(24));
+        gameArea.setFillWidth(true);
         gameArea.getStyleClass().add("room-game-area");
         gameArea.getChildren().addAll(gameTitle, new Label("Start the room to launch the selected game."));
         HBox.setHgrow(gameArea, Priority.ALWAYS);
 
-        HBox content = new HBox(leftColumn, gameArea);
+        content = new HBox(leftColumn, gameArea);
         HBox.setHgrow(gameArea, Priority.ALWAYS);
 
         leftColumn.setMinSize(0, 0);
@@ -172,31 +176,34 @@ public final class RoomScreen implements ScreenView {
     }
 
     private void updateGameArea(RoomSummary room) {
-        gameArea.getChildren().clear();
-        Label gameTitle = new Label("Game Area");
-        gameTitle.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
-        gameArea.getChildren().add(gameTitle);
-
         if (room.status() == RoomStatus.OPEN) {
+            if (root.getCenter() != content) {
+                root.setCenter(content);
+                BorderPane.setMargin(content, new Insets(28));
+            }
+            gameArea.getChildren().clear();
+            gameMounted = false;
+            gameArea.setPadding(new Insets(24));
+            Label gameTitle = new Label("Game Area");
+            gameTitle.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+            gameArea.getChildren().add(gameTitle);
             gameArea.getChildren().add(new Label("Room is ready. Starting the game will hand off to the selected game client."));
             return;
         }
 
+        if (gameMounted) {
+            return;
+        }
+        gameMounted = true;
+        root.setCenter(gameArea);
+        BorderPane.setMargin(gameArea, Insets.EMPTY);
+        gameArea.getChildren().clear();
+        gameArea.setPadding(Insets.EMPTY);
         GameClientLauncher launcher = gameClientRegistry.launcherFor(room.gameType());
         GameLaunchContext context = new GameLaunchContext(room.roomId(), sessionStore.userId(), platformClient);
-        Label launchState = new Label(room.gameType() + " launched from the shell.");
-        launchState.getStyleClass().add("shell-muted");
-        Label localMessage = new Label(launcher.launchMessage(context));
-        localMessage.getStyleClass().add("shell-subtitle");
-        Label bridgeMessage = new Label("Games are now launched through the shell registry instead of per-screen branching.");
-        bridgeMessage.getStyleClass().add("shell-muted");
-        // --- EXTRACT THE VIEW AND SET PRIORITY ---
         Node gameView = launcher.createGameView(context);
-
-        // This forces the gameView to absorb all the vertical stretching/shrinking
         VBox.setVgrow(gameView, Priority.ALWAYS);
-
-        gameArea.getChildren().addAll(launchState, localMessage, gameView, bridgeMessage);
+        gameArea.getChildren().add(gameView);
     }
 
     private void runAsync(Runnable action) {

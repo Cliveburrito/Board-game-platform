@@ -28,6 +28,16 @@ public class ApiExceptionHandler {
                 .body(new ApiError("request_failed", message, List.of()));
     }
 
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ApiError> handleRuntime(RuntimeException exception) {
+        String message = exception.getMessage();
+        if (message == null || message.isBlank()) {
+            message = exception.getClass().getSimpleName();
+        }
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new ApiError("internal_error", message, List.of()));
+    }
+
     private String formatFieldError(FieldError error) {
         return error.getField() + ": " + (error.getDefaultMessage() == null ? "invalid value" : error.getDefaultMessage());
     }

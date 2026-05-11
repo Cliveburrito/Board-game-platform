@@ -38,7 +38,7 @@ public class RoomUpdatesBroadcaster {
             }
             try {
                 session.sendMessage(message);
-            } catch (IOException exception) {
+            } catch (IOException | RuntimeException exception) {
                 sessions.remove(session);
             }
         }

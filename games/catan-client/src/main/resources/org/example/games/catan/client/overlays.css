@@ -1,0 +1,243 @@
+.discard-overlay {
+    -fx-background-color: linear-gradient(to bottom, rgba(18, 29, 39, 0.97), rgba(10, 17, 24, 0.98));
+    -fx-background-radius: 22;
+    -fx-border-color: rgba(255, 255, 255, 0.14);
+    -fx-border-width: 1.2;
+    -fx-border-radius: 22;
+    -fx-padding: 26;
+    -fx-spacing: 18;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.42), 24, 0.24, 0, 10);
+}
+
+.discard-title {
+    -fx-text-fill: #fff4d0;
+    -fx-font-size: 28px;
+    -fx-font-weight: 800;
+}
+
+.discard-subtitle {
+    -fx-text-fill: rgba(236, 245, 252, 0.82);
+    -fx-font-size: 14px;
+}
+
+.discard-status {
+    -fx-text-fill: #ffe088;
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+}
+
+.discard-grid {
+    -fx-hgap: 12;
+    -fx-vgap: 12;
+}
+
+.discard-card {
+    -fx-background-color: linear-gradient(to bottom, rgba(248, 243, 228, 0.98), rgba(228, 218, 194, 0.95));
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(91, 70, 39, 0.18);
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-padding: 12 10 12 10;
+    -fx-spacing: 10;
+    -fx-pref-width: 142;
+}
+
+.discard-card-name {
+    -fx-text-fill: #4b3720;
+    -fx-font-size: 13px;
+    -fx-font-weight: 800;
+}
+
+.discard-card-have {
+    -fx-text-fill: rgba(75, 55, 32, 0.72);
+    -fx-font-size: 11px;
+}
+
+.discard-count-badge {
+    -fx-background-color: linear-gradient(to bottom, #1e4868, #123049);
+    -fx-background-radius: 999;
+    -fx-text-fill: #f4fbff;
+    -fx-font-size: 15px;
+    -fx-font-weight: 800;
+    -fx-padding: 4 12 4 12;
+    -fx-min-width: 42;
+    -fx-alignment: center;
+}
+
+.discard-adjust-button {
+    -fx-background-color: linear-gradient(to bottom, #e7f6ff, #9fd8fb 52%, #71bbe8 53%, #4a9acc 100%);
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(16, 70, 103, 0.55);
+    -fx-border-radius: 999;
+    -fx-text-fill: #08324d;
+    -fx-font-size: 18px;
+    -fx-font-weight: 900;
+    -fx-pref-width: 34;
+    -fx-pref-height: 34;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 6, 0.18, 0, 2);
+}
+
+.discard-adjust-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #f2fbff, #b6e5ff 52%, #82c9f2 53%, #58a8da 100%);
+}
+
+.discard-adjust-button:armed {
+    -fx-translate-y: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 3, 0.12, 0, 1);
+}
+
+.discard-confirm-button {
+    -fx-background-color: linear-gradient(to bottom, #f1ffdd, #c9f18b 48%, #9fd25c 49%, #75ad3c 100%);
+    -fx-background-radius: 14;
+    -fx-border-color: #567f26;
+    -fx-border-radius: 14;
+    -fx-border-width: 1.1;
+    -fx-text-fill: #213d10;
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+    -fx-padding: 10 18 10 18;
+}
+
+.discard-confirm-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.card-deck-view {
+    -fx-padding: 0;
+}
+
+.card-deck-count {
+    -fx-background-color: linear-gradient(to bottom, rgba(255, 255, 255, 0.98), rgba(230, 238, 246, 0.96));
+    -fx-background-radius: 999;
+    -fx-border-color: rgba(18, 29, 39, 0.28);
+    -fx-border-radius: 999;
+    -fx-border-width: 1.1;
+    -fx-text-fill: #163247;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+    -fx-padding: 5 10 5 10;
+    -fx-min-width: 36;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.26), 8, 0.18, 0, 3);
+}
+
+.card-deck-shadow-far {
+    -fx-fill: linear-gradient(to bottom, rgba(20, 35, 49, 0.42), rgba(8, 15, 22, 0.6));
+    -fx-stroke: rgba(255, 255, 255, 0.08);
+    -fx-stroke-width: 0.8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.22), 8, 0.16, 0, 4);
+}
+
+.card-deck-shadow-near {
+    -fx-fill: linear-gradient(to bottom, rgba(45, 69, 91, 0.56), rgba(18, 28, 38, 0.72));
+    -fx-stroke: rgba(255, 255, 255, 0.1);
+    -fx-stroke-width: 0.9;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.28), 12, 0.18, 0, 5);
+}
+
+.overlay-card {
+    -fx-background-color: linear-gradient(to bottom, rgba(18, 29, 39, 0.97), rgba(10, 17, 24, 0.98));
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255, 255, 255, 0.14);
+    -fx-border-width: 1.1;
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.38), 20, 0.22, 0, 8);
+}
+
+.overlay-section-title {
+    -fx-text-fill: #fff1cd;
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+}
+
+.overlay-button-primary {
+    -fx-background-color: linear-gradient(to bottom, #e6f7ff 0%, #9fddff 48%, #73c2ef 49%, #4b9fd1 100%);
+    -fx-background-radius: 12;
+    -fx-border-color: #2b6b90;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-text-fill: #08314a;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-padding: 7 12 7 12;
+}
+
+.overlay-button-primary:hover {
+    -fx-background-color: linear-gradient(to bottom, #f1fbff 0%, #b9e8ff 48%, #86cff7 49%, #5eb0de 100%);
+}
+
+.overlay-button-success {
+    -fx-background-color: linear-gradient(to bottom, #f1ffdd 0%, #c9f18b 48%, #9fd25c 49%, #75ad3c 100%);
+    -fx-background-radius: 12;
+    -fx-border-color: #567f26;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-text-fill: #213d10;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-padding: 7 12 7 12;
+}
+
+.overlay-button-danger {
+    -fx-background-color: linear-gradient(to bottom, #ffe6ec 0%, #ffb2c0 48%, #ef7e93 49%, #c45569 100%);
+    -fx-background-radius: 12;
+    -fx-border-color: #8b3d4f;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-text-fill: #4f1020;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-padding: 7 12 7 12;
+}
+
+.overlay-button-danger:hover,
+.overlay-button-success:hover {
+    -fx-opacity: 0.95;
+}
+
+.overlay-resource-token {
+    -fx-background-color: linear-gradient(to bottom, rgba(247, 242, 227, 0.98), rgba(227, 218, 194, 0.96));
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(90, 69, 37, 0.2);
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 5 7 5 7;
+    -fx-spacing: 3;
+}
+
+.overlay-token-dim {
+    -fx-opacity: 0.42;
+}
+
+.overlay-token-active-give {
+    -fx-border-color: #f18a6b;
+    -fx-border-width: 1.5;
+    -fx-opacity: 1;
+}
+
+.overlay-token-active-receive {
+    -fx-border-color: #7edb86;
+    -fx-border-width: 1.5;
+    -fx-opacity: 1;
+}
+
+.overlay-token-label {
+    -fx-text-fill: #4b3720;
+    -fx-font-size: 10px;
+    -fx-font-weight: 800;
+}
+
+.trade-creation-overlay,
+.trade-response-overlay,
+.trade-selection-overlay,
+.bank-trade-overlay {
+    -fx-padding: 14;
+    -fx-spacing: 10;
+}
+
+.trade-selection-header,
+.trade-response-label {
+    -fx-text-fill: rgba(237, 245, 251, 0.82);
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}

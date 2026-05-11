@@ -1,0 +1,60 @@
+.dashboard {
+    -fx-background-color: linear-gradient(to bottom, rgba(21, 53, 82, 0.96), rgba(11, 33, 52, 0.96));
+    -fx-border-color: rgba(255, 255, 255, 0.18);
+    -fx-border-width: 2 0 0 0;
+    -fx-padding: 12;
+}
+
+.dashboard-actions {
+    -fx-hgap: 8;
+    -fx-vgap: 8;
+}
+
+.action-button {
+    -fx-background-color:
+            linear-gradient(to bottom, #dff4ff 0%, #8dd7ff 48%, #57b8ef 49%, #3799d4 100%);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 14, 13;
+    -fx-border-color: #1f638e;
+    -fx-border-radius: 14;
+    -fx-border-width: 1.2;
+    -fx-text-fill: #07324c;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-padding: 9 16 10 16;
+    -fx-effect: dropshadow(gaussian, rgba(5, 22, 36, 0.42), 10, 0.25, 0, 3);
+    -fx-cursor: hand;
+}
+
+.action-button:hover {
+    -fx-background-color:
+            linear-gradient(to bottom, #eefaff 0%, #a8e3ff 48%, #6dc7fb 49%, #45a8df 100%);
+    -fx-effect: dropshadow(gaussian, rgba(5, 22, 36, 0.5), 14, 0.28, 0, 4);
+}
+
+.action-button:armed {
+    -fx-background-color:
+            linear-gradient(to bottom, #6cbde5 0%, #4ca6d7 48%, #2c86b5 49%, #206b91 100%);
+    -fx-effect: dropshadow(gaussian, rgba(5, 22, 36, 0.28), 5, 0.18, 0, 1);
+    -fx-translate-y: 2px;
+}
+
+.action-button:disabled {
+    -fx-opacity: 0.45;
+    -fx-effect: none;
+    -fx-cursor: default;
+}
+
+.action-button-confirm {
+    -fx-background-color:
+            linear-gradient(to bottom, #f1ffdb 0%, #c8f28a 48%, #9dd85b 49%, #76b33e 100%);
+    -fx-border-color: #4d7f24;
+    -fx-text-fill: #223d0f;
+}
+
+.action-button-danger {
+    -fx-background-color:
+            linear-gradient(to bottom, #ffe8ee 0%, #ffb4c5 48%, #ef7f99 49%, #c75473 100%);
+    -fx-border-color: #8b3550;
+    -fx-text-fill: #4e1021;
+}

@@ -1,6 +1,7 @@
 package org.example.client.desktop.transport;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.net.URI;
@@ -9,6 +10,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import org.example.games.catan.core.commands.GameCommand;
+import org.example.games.catan.core.commands.GameCommandTypes;
+import org.example.games.catan.core.protocol.HostedCatanSnapshot;
 import org.example.platform.protocol.auth.LoginRequest;
 import org.example.platform.protocol.auth.LoginResponse;
 import org.example.platform.protocol.auth.LogoutRequest;
@@ -36,6 +40,7 @@ public final class RestPlatformClient {
         this.baseUrl = baseUrl;
         this.httpClient = HttpClient.newHttpClient();
         this.objectMapper = new ObjectMapper();
+        this.objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     }
 
     public RegisterResponse register(RegisterRequest request) {
@@ -113,6 +118,22 @@ public final class RestPlatformClient {
         return fromPayload(response, Connect4Snapshot.class);
     }
 
+    public HostedCatanSnapshot getCatanSnapshot(long roomId, long userId) {
+        GameSnapshotResponse response = get("/rooms/" + roomId + "/game?userId=" + userId, GameSnapshotResponse.class);
+        return fromPayload(response, HostedCatanSnapshot.class);
+    }
+
+    public HostedCatanSnapshot sendCatanCommand(long roomId, long userId, GameCommand command) {
+        GameCommandRequest request = new GameCommandRequest(
+                userId,
+                GameType.CATAN,
+                GameCommandTypes.typeFor(command),
+                objectMapper.valueToTree(command)
+        );
+        GameSnapshotResponse response = post("/rooms/" + roomId + "/game/command", request, GameSnapshotResponse.class);
+        return fromPayload(response, HostedCatanSnapshot.class);
+    }
+
     private <T> T get(String path, Class<T> responseType) {
         HttpRequest request = HttpRequest.newBuilder(URI.create(baseUrl + path))
                 .GET()
@@ -159,8 +180,13 @@ public final class RestPlatformClient {
         String message = "Server returned " + response.statusCode();
         try {
             ApiError error = objectMapper.readValue(response.body(), ApiError.class);
-            String details = error.details().isEmpty() ? "" : " [" + String.join("; ", error.details()) + "]";
-            message = error.message() + details;
+            List<String> errorDetails = error.details() == null ? List.of() : error.details();
+            String details = errorDetails.isEmpty() ? "" : " [" + String.join("; ", errorDetails) + "]";
+            String errorMessage = error.message();
+            if (errorMessage == null || errorMessage.isBlank()) {
+                errorMessage = message;
+            }
+            message = errorMessage + details;
         } catch (IOException ignored) {
             if (!response.body().isBlank()) {
                 message = response.body();

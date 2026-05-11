@@ -1,0 +1,90 @@
+.side-panel {
+    -fx-background-color: linear-gradient(to bottom, rgba(25, 36, 31, 0.96), rgba(16, 22, 20, 0.98));
+    -fx-border-color: rgba(255,255,255,0.08);
+    -fx-border-width: 0 0 0 1;
+    -fx-padding: 1;
+    -fx-spacing: 1;
+}
+
+.player-container {
+    -fx-spacing: 1;
+}
+
+.player-card {
+    -fx-background-color: linear-gradient(to bottom, rgba(248, 250, 245, 0.98), rgba(231, 237, 229, 0.96));
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: rgba(45, 78, 59, 0.26);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.16), 8, 0.16, 0, 2);
+    -fx-padding: 8;
+    -fx-spacing: 6;
+}
+
+.player-card-active {
+    -fx-border-color: #ffcb62;
+    -fx-border-width: 1 1 1 4;
+    -fx-effect: dropshadow(gaussian, rgba(255, 203, 98, 0.24), 10, 0.18, 0, 2);
+}
+
+.player-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.player-vp {
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #334138;
+}
+
+.game-log {
+    -fx-background-color: rgba(248, 252, 247, 0.08);
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(255,255,255,0.1);
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 1;
+}
+
+.game-log > .viewport {
+    -fx-background-color: transparent;
+}
+
+.game-log-content {
+    -fx-background-color: transparent;
+    -fx-spacing: 4;
+}
+
+.log-entry-even {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-background-radius: 6;
+    -fx-border-color: transparent transparent rgba(255,255,255,0.04) transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-line-spacing: 2;
+}
+
+.log-entry-odd {
+    -fx-background-color: rgba(255, 255, 255, 0.03);
+    -fx-background-radius: 6;
+    -fx-border-color: transparent transparent rgba(255,255,255,0.04) transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-line-spacing: 2;
+}
+
+.log-action-text {
+    -fx-fill: #edf4f8;
+}
+
+.log-system-text {
+    -fx-fill: #bfd0da;
+    -fx-font-style: italic;
+}
+
+.stat-count {
+    -fx-fill: white;
+    -fx-background-color: rgba(20, 24, 22, 0.78);
+    -fx-background-radius: 8;
+    -fx-padding: 1 5 1 5;
+}

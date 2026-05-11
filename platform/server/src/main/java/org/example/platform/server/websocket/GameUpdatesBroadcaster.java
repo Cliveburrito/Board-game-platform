@@ -1,6 +1,5 @@
 package org.example.platform.server.websocket;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.concurrent.CopyOnWriteArraySet;
@@ -64,7 +63,7 @@ public class GameUpdatesBroadcaster {
                     objectMapper.valueToTree(game.snapshotFor(userId))
             ));
             session.sendMessage(new TextMessage(payload));
-        } catch (IOException exception) {
+        } catch (IOException | RuntimeException exception) {
             unregister(session);
         }
     }
